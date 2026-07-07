@@ -1,37 +1,75 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Mock de Dados (Produtos do Mercadinho)
-    const produtos = [
-        { id: 1, nome: "Pão Italiano Artesanal", preco: 14.90, img: "🥖", estoque: 12 },
-        { id: 2, nome: "Café Gourmet 500g", preco: 24.50, img: "☕", estoque: 45 },
-        { id: 3, nome: "Leite Integral 1L", preco: 5.40, img: "🥛", estoque: 120 },
-        { id: 4, nome: "Azeite Extra Virgem", preco: 38.90, img: "🍾", estoque: 15 },
-        { id: 5, nome: "Maçã Fuji (KG)", preco: 9.80, img: "🍎", estoque: 30 },
-        { id: 6, nome: "Ovos Brancos (Dz)", preco: 11.20, img: "🥚", estoque: 22 },
-        { id: 7, nome: "Refrigerante Cola 2L", preco: 8.50, img: "🥤", estoque: 50 },
-        { id: 8, nome: "Queijo Mussarela (KG)", preco: 45.00, img: "🧀", estoque: 8 }
+    // 1. Mock de Dados Inicial (se não existir no localStorage)
+    const defaultProdutos = [
+        { id: 1, nome: "Pão Italiano Artesanal", preco: 14.90, img: "🥖", estoque: 12, categoria: "Padaria" },
+        { id: 2, nome: "Café Gourmet 500g", preco: 24.50, img: "☕", estoque: 45, categoria: "Bebidas" },
+        { id: 3, nome: "Leite Integral 1L", preco: 5.40, img: "🥛", estoque: 120, categoria: "Bebidas" },
+        { id: 4, nome: "Azeite Extra Virgem", preco: 38.90, img: "🍾", estoque: 15, categoria: "Outros" },
+        { id: 5, nome: "Maçã Fuji (KG)", preco: 9.80, img: "🍎", estoque: 30, categoria: "Hortifrúti" },
+        { id: 6, nome: "Ovos Brancos (Dz)", preco: 11.20, img: "🥚", estoque: 22, categoria: "Outros" },
+        { id: 7, nome: "Refrigerante Cola 2L", preco: 8.50, img: "🥤", estoque: 50, categoria: "Bebidas" },
+        { id: 8, nome: "Queijo Mussarela (KG)", preco: 45.00, img: "🧀", estoque: 8, categoria: "Outros" }
     ];
 
+    // Carrega ou inicializa no localStorage
+    if (!localStorage.getItem('mercadinho_produtos')) {
+        localStorage.setItem('mercadinho_produtos', JSON.stringify(defaultProdutos));
+    }
+
+    let produtos = JSON.parse(localStorage.getItem('mercadinho_produtos'));
     let carrinho = [];
+    let categoriaAtiva = "Todos";
+    let buscaTermo = "";
+
+    // Canal de comunicação em tempo real com o Dashboard
+    const posChannel = new BroadcastChannel('mercadinho_sync');
+
     const productsGrid = document.getElementById('productsGrid');
     const cartItemsDiv = document.getElementById('cartItems');
     const subtotalEl = document.getElementById('subtotalValue');
     const totalEl = document.getElementById('totalValue');
     const btnCheckout = document.getElementById('btnCheckout');
+    const searchInput = document.getElementById('searchProduct');
 
-    // 2. Renderizar Produtos na Vitrine
+    // Generates transaction code
+    function gerarIdTrx() {
+        return "TRX-" + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    // 2. Renderizar Produtos na Vitrine com Filtros
     function renderizarProdutos() {
         productsGrid.innerHTML = '';
-        produtos.forEach(prod => {
+        
+        // Filtra produtos
+        const produtosFiltrados = produtos.filter(prod => {
+            const matchesCategoria = (categoriaAtiva === "Todos" || prod.categoria === categoriaAtiva);
+            const matchesBusca = prod.nome.toLowerCase().includes(buscaTermo.toLowerCase());
+            return matchesCategoria && matchesBusca;
+        });
+
+        if (produtosFiltrados.length === 0) {
+            productsGrid.innerHTML = '<div class="empty-cart-msg" style="grid-column: 1/-1; margin-top: 30px;">Nenhum produto encontrado.</div>';
+            return;
+        }
+
+        produtosFiltrados.forEach(prod => {
             const card = document.createElement('div');
-            card.className = 'product-card';
+            card.className = `product-card ${prod.estoque === 0 ? 'out-of-stock' : ''}`;
             card.innerHTML = `
                 <div class="stock-badge">${prod.estoque} un</div>
                 <div class="product-img">${prod.img}</div>
                 <div class="product-name">${prod.nome}</div>
                 <div class="product-price">R$ ${prod.preco.toFixed(2).replace('.', ',')}</div>
             `;
-            // Clicou no produto = Vai pro carrinho
-            card.addEventListener('click', () => adicionarAoCarrinho(prod));
+            
+            // Clicou no produto = Vai pro carrinho se tiver estoque
+            card.addEventListener('click', () => {
+                if (prod.estoque > 0) {
+                    adicionarAoCarrinho(prod);
+                } else {
+                    alert('Produto temporariamente esgotado!');
+                }
+            });
             productsGrid.appendChild(card);
         });
     }
@@ -39,9 +77,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Lógica do Carrinho
     function adicionarAoCarrinho(produto) {
         const itemExistente = carrinho.find(item => item.id === produto.id);
+        const estoqueDisponivel = produto.estoque;
         
         if (itemExistente) {
-            itemExistente.qtd++;
+            if (itemExistente.qtd < estoqueDisponivel) {
+                itemExistente.qtd++;
+            } else {
+                alert(`Estoque máximo atingido para ${produto.nome}!`);
+                return;
+            }
         } else {
             carrinho.push({ ...produto, qtd: 1 });
         }
@@ -51,10 +95,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function alterarQuantidade(id, delta) {
         const item = carrinho.find(item => item.id === id);
-        if (item) {
+        const prod = produtos.find(p => p.id === id);
+
+        if (item && prod) {
+            if (delta > 0 && item.qtd >= prod.estoque) {
+                alert(`Estoque máximo atingido para ${prod.nome}!`);
+                return;
+            }
             item.qtd += delta;
             if (item.qtd <= 0) {
-                // Remove o item se a quantidade chegar a zero
                 carrinho = carrinho.filter(i => i.id !== id);
             }
             atualizarCarrinho();
@@ -106,19 +155,73 @@ document.addEventListener('DOMContentLoaded', () => {
         totalEl.textContent = valorFormatado;
     }
 
-    // 4. Finalização de Compra e Atalhos de Teclado
+    // 4. Finalização de Compra
     function finalizarVenda() {
         if (carrinho.length === 0) return;
+
+        // Verifica se o caixa está aberto antes de prosseguir
+        const caixaObj = JSON.parse(localStorage.getItem('mercadinho_caixa')) || { aberto: false, saldo: 0 };
+        if (!caixaObj.aberto) {
+            alert('⚠️ O caixa está FECHADO! Por favor, abra o caixa no Dashboard para poder realizar vendas.');
+            window.location.href = 'dashboard.html';
+            return;
+        }
         
         btnCheckout.textContent = 'Processando...';
+        btnCheckout.disabled = true;
         
-        // Simula o tempo de processamento de máquina de cartão/NF
         setTimeout(() => {
+            const total = carrinho.reduce((sum, item) => sum + (item.preco * item.qtd), 0);
+            const totalItens = carrinho.reduce((sum, item) => sum + item.qtd, 0);
+            
+            // Pega método de pagamento ativo
+            const activePayBtn = document.querySelector('.pay-btn.active');
+            const formaPagamento = activePayBtn ? activePayBtn.innerText.trim() : 'Dinheiro';
+
+            // Cria transação
+            const vendas = JSON.parse(localStorage.getItem('mercadinho_vendas') || '[]');
+            const novaVenda = {
+                id: gerarIdTrx(),
+                data: new Date().toISOString(),
+                total: total,
+                itensQtd: totalItens,
+                pagamento: formaPagamento,
+                itens: carrinho.map(i => ({ nome: i.nome, qtd: i.qtd, preco: i.preco }))
+            };
+            vendas.push(novaVenda);
+            localStorage.setItem('mercadinho_vendas', JSON.stringify(vendas));
+
+            // Atualiza estoque no localStorage e na memória
+            carrinho.forEach(item => {
+                const prodIndex = produtos.findIndex(p => p.id === item.id);
+                if (prodIndex !== -1) {
+                    produtos[prodIndex].estoque = Math.max(0, produtos[prodIndex].estoque - item.qtd);
+                }
+            });
+            localStorage.setItem('mercadinho_produtos', JSON.stringify(produtos));
+
+            // Atualiza saldo do caixa aberto
+            caixaObj.saldo = parseFloat((caixaObj.saldo + total).toFixed(2));
+            localStorage.setItem('mercadinho_caixa', JSON.stringify(caixaObj));
+
             alert('✅ Venda finalizada com sucesso! Recibo impresso.');
-            carrinho = []; // Limpa o carrinho
+
+            // Notifica o Dashboard em tempo real via BroadcastChannel
+            posChannel.postMessage({ tipo: 'nova_venda', venda: novaVenda });
+            
+            // Limpa carrinho
+            carrinho = [];
             atualizarCarrinho();
+            renderizarProdutos(); // Atualiza estoque visual na tela
+
+            btnCheckout.disabled = false;
             btnCheckout.innerHTML = `Finalizar Venda (Espaço) <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>`;
-            document.getElementById('searchProduct').focus();
+            
+            if (searchInput) {
+                searchInput.value = '';
+                buscaTermo = '';
+                searchInput.focus();
+            }
         }, 800);
     }
 
@@ -133,24 +236,47 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Filtros de Categoria (Pills)
+    const catPills = document.querySelectorAll('.cat-pill');
+    catPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            catPills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            categoriaAtiva = pill.textContent.trim();
+            renderizarProdutos();
+        });
+    });
+
+    // Filtro de Busca por Input
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            buscaTermo = e.target.value;
+            renderizarProdutos();
+        });
+    }
+
     // Atalhos Globais de Teclado
     document.addEventListener('keydown', (e) => {
         // ESPAÇO para finalizar venda (somente se não estiver digitando na busca)
-        if (e.code === 'Space' && document.activeElement.id !== 'searchProduct') {
+        if (e.code === 'Space' && document.activeElement !== searchInput) {
             e.preventDefault();
-            if(!btnCheckout.disabled) finalizarVenda();
+            if (!btnCheckout.disabled && carrinho.length > 0) finalizarVenda();
         }
         
         // ESC para limpar carrinho
         if (e.code === 'Escape') {
             carrinho = [];
             atualizarCarrinho();
-            document.getElementById('searchProduct').value = '';
-            document.getElementById('searchProduct').focus();
+            if (searchInput) {
+                searchInput.value = '';
+                buscaTermo = '';
+                searchInput.focus();
+            }
+            renderizarProdutos();
         }
     });
 
     // Inicialização
     renderizarProdutos();
-    document.getElementById('searchProduct').focus();
+    if (searchInput) searchInput.focus();
 });
