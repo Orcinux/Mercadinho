@@ -1,0 +1,206 @@
+/* =================================================================
+   financeiro.css — Fluxo de Caixa (Mercadinho Admin)
+   Complementa dashboard.css com estilos específicos desta página.
+   ================================================================= */
+
+/* Grid de 3 colunas para a página financeira */
+.stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Botão secundário padrão */
+.btn-secondary {
+    background: #ffffff;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-page-end);
+    border-color: #94a3b8;
+}
+
+/* Branch selector texto simples */
+.branch-selector {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+/* ── TABELA CONTAINER ────────────────────────────────────────────── */
+.table-container {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+}
+
+.table-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.table-header-row h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.btn-clean {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.btn-clean:hover {
+    background: #fee2e2;
+}
+
+/* Tabelas Premium */
+.financial-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.financial-table th {
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border-color);
+    font-size: 13px;
+}
+
+.financial-table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.financial-table tbody tr:hover {
+    background-color: var(--bg-page-end);
+}
+
+.text-right { text-align: right; }
+
+/* Badges de Estado */
+.badge-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-type.entrada {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.badge-type.saida {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.val-entrada { color: #16a34a; font-weight: 600; }
+.val-saida { color: #dc2626; font-weight: 600; }
+
+/* --- Estrutura do Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: none; /* Controlado via JS */
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.expense-form { padding: 24px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin: 20px 24px; }
+.form-group-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 24px; }
+.form-group-row .form-group { margin: 20px 0; }
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.form-group input, .form-group select {
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.modal-footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: #fafafa;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+}

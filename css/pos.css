@@ -116,15 +116,29 @@
 }
 
 .product-img {
-    width: 80px;
-    height: 80px;
-    background-color: #f3f4f6;
-    border-radius: 50%;
+    width: 100%;          /* Ocupa toda a largura interna disponível do card */
+    height: 120px;        /* Aumentamos um pouco a altura para fotos reais ficarem mais visíveis */
+    background-color: #f9fafb;
+    border-radius: 8px;   /* Mudamos de círculo para cantos arredondados (padrão de e-commerce) */
     margin-bottom: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 32px;
+    overflow: hidden;     /* Garante que a imagem não saia para fora das bordas arredondadas */
+}
+
+/* Regra mágica para a imagem interna não quebrar */
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;    /* Preenche o espaço proporcionalmente sem distorcer ou esticar */
+    object-position: center; /* Centraliza o foco da foto */
+    transition: transform 0.2s ease;
+}
+
+/* Efeito sutil de zoom quando passar o mouse no card */
+.product-card:hover .product-img img {
+    transform: scale(1.05);
 }
 
 .product-name {

@@ -1,14 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Mock de Dados Inicial (se não existir no localStorage)
+
+    // 🔴 IMPORTANTE: Deixe esta linha descomentada na PRIMEIRA VEZ que atualizar a página. 
+    // Isso vai forçar o navegador a esquecer os emojis e carregar as imagens novas.
+    // DEPOIS QUE AS IMAGENS APARECEREM, APAGUE ESTA LINHA PARA NÃO RESETAR O ESTOQUE SEMPRE!
+    localStorage.removeItem('mercadinho_produtos'); 
+
+    // 1. Mock de Dados Inicial (Agora apenas com caminhos de imagens reais)
     const defaultProdutos = [
-        { id: 1, nome: "Pão Italiano Artesanal", preco: 14.90, img: "🥖", estoque: 12, categoria: "Padaria" },
-        { id: 2, nome: "Café Gourmet 500g", preco: 24.50, img: "☕", estoque: 45, categoria: "Bebidas" },
-        { id: 3, nome: "Leite Integral 1L", preco: 5.40, img: "🥛", estoque: 120, categoria: "Bebidas" },
-        { id: 4, nome: "Azeite Extra Virgem", preco: 38.90, img: "🍾", estoque: 15, categoria: "Outros" },
-        { id: 5, nome: "Maçã Fuji (KG)", preco: 9.80, img: "🍎", estoque: 30, categoria: "Hortifrúti" },
-        { id: 6, nome: "Ovos Brancos (Dz)", preco: 11.20, img: "🥚", estoque: 22, categoria: "Outros" },
-        { id: 7, nome: "Refrigerante Cola 2L", preco: 8.50, img: "🥤", estoque: 50, categoria: "Bebidas" },
-        { id: 8, nome: "Queijo Mussarela (KG)", preco: 45.00, img: "🧀", estoque: 8, categoria: "Outros" }
+        { id: 1, nome: "Pão Italiano Artesanal", preco: 14.90, img: "assets/pão.jpg", estoque: 12, categoria: "Padaria" },
+        { id: 2, nome: "Café Gourmet 500g", preco: 24.50, img: "assets/café.jpg", estoque: 45, categoria: "Bebidas" },
+        { id: 3, nome: "Leite Integral 1L", preco: 5.40, img: "assets/leite.jpg", estoque: 120, categoria: "Bebidas" },
+        { id: 4, nome: "Azeite Extra Virgem", preco: 38.90, img: "assets/azeite.jpg", estoque: 15, categoria: "Outros" },
+        { id: 5, nome: "Maçã Fuji (KG)", preco: 9.80, img: "assets/maçã.jpg", estoque: 30, categoria: "Hortifrúti" },
+        { id: 6, nome: "Ovos Brancos (Dz)", preco: 11.20, img: "assets/ovos.jpg", estoque: 22, categoria: "Outros" },
+        { id: 7, nome: "Refrigerante", preco: 8.50, img: "assets/coca-cola.jpg", estoque: 50, categoria: "Bebidas" },
+        { id: 8, nome: "Queijo Mussarela (KG)", preco: 45.00, img: "assets/queijo.jpg", estoque: 8, categoria: "Outros" }
     ];
 
     // Carrega ou inicializa no localStorage
@@ -55,9 +61,13 @@ document.addEventListener('DOMContentLoaded', () => {
         produtosFiltrados.forEach(prod => {
             const card = document.createElement('div');
             card.className = `product-card ${prod.estoque === 0 ? 'out-of-stock' : ''}`;
+            
+            // Aqui substituímos a div antiga por uma tag <img> real
             card.innerHTML = `
                 <div class="stock-badge">${prod.estoque} un</div>
-                <div class="product-img">${prod.img}</div>
+                <div class="product-img">
+                    <img src="${prod.img}" alt="${prod.nome}" style="max-width: 100%; height: auto; border-radius: 8px;">
+                </div>
                 <div class="product-name">${prod.nome}</div>
                 <div class="product-price">R$ ${prod.preco.toFixed(2).replace('.', ',')}</div>
             `;
