@@ -1,0 +1,31 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+    --bg-page-start: #ffffff;
+    --bg-page-end: #f0f4f8; /* Fundo levemente azulado e moderno */
+    --bg-card: #ffffff;
+    
+    --primary-green: #006c52; /* O verde exato do botão */
+    --primary-hover: #00523e;
+    --light-green: #dcf2ea;   /* Verde bem claro do fundo do logo */
+    
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --text-light: #9ca3af;
+    
+    --border-color: #e5e7eb;
+    --focus-ring: rgba(0, 108, 82, 0.15);
+}
+
+body {
+    background: radial-gradient(circle at top, var(--bg-page-start) 0%, var(--bg-page-end) 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+}
