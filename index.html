@@ -1,149 +1,22 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercadinho Admin — Login</title>
-    <meta name="description" content="Acesso seguro ao painel de administração do Mercadinho. Faça login para gerenciar vendas, estoque e relatórios.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/login.css">
+  <script>(function(){try{if(localStorage.getItem("mercadinho_theme")==="dark"){document.documentElement.classList.toggle("dark", localStorage.getItem("mercadinho_theme")==="dark");}}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <title>Mercadinho Admin</title>
+  <script>
+    // Authentication Gating
+    const isLoggedIn = localStorage.getItem("mercadinho_isLoggedIn") === "true";
+    if (isLoggedIn) {
+      window.location.href = "dashboard.html";
+    } else {
+      window.location.href = "login.html";
+    }
+  </script>
 </head>
-<body>
-
-    <!-- Mesh gradient background orbs -->
-    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
-    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
-    <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
-
-    <main class="login-page" role="main">
-        <div class="login-card" id="loginCard">
-
-            <!-- ── HEADER ──────────────────────────────────────── -->
-            <header class="login-header">
-                <div class="logo-wrapper">
-                    <div class="logo-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/>
-                            <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/>
-                            <path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>
-                        </svg>
-                    </div>
-                    <div class="logo-badge" aria-hidden="true">
-                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    </div>
-                </div>
-                <h1>Mercadinho Admin</h1>
-                <p>Management Terminal — acesso restrito</p>
-            </header>
-
-            <!-- ── FORM ───────────────────────────────────────── -->
-            <form id="loginForm" class="login-form" novalidate autocomplete="on">
-
-                <!-- Email -->
-                <div class="field-group" id="field-email">
-                    <label for="email">Endereço de E-mail</label>
-                    <div class="input-wrapper">
-                        <span class="input-icon" aria-hidden="true">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                        </span>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="manager@mercadinho.com"
-                            autocomplete="email"
-                            aria-describedby="email-error"
-                            aria-required="true"
-                        >
-                    </div>
-                    <span class="field-error" id="email-error" role="alert" aria-live="polite"></span>
-                </div>
-
-                <!-- Senha -->
-                <div class="field-group" id="field-password">
-                    <div class="label-row">
-                        <label for="password">Senha</label>
-                        <a href="#" class="forgot-link" tabindex="0">Esqueceu a senha?</a>
-                    </div>
-                    <div class="input-wrapper">
-                        <span class="input-icon" aria-hidden="true">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        </span>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="••••••••"
-                            autocomplete="current-password"
-                            aria-describedby="password-error"
-                            aria-required="true"
-                        >
-                        <button type="button" id="togglePassword" class="eye-btn" aria-label="Mostrar senha">
-                            <!-- Ícone "olho aberto" (estado padrão: senha oculta) -->
-                            <svg id="eyeOpen" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                            <!-- Ícone "olho fechado" (estado: senha visível) -->
-                            <svg id="eyeClosed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
-                        </button>
-                    </div>
-                    <span class="field-error" id="password-error" role="alert" aria-live="polite"></span>
-                </div>
-
-                <!-- Lembrar-me -->
-                <div class="checkbox-row">
-                    <label class="custom-checkbox">
-                        <input type="checkbox" id="rememberMe" name="rememberMe">
-                        <span class="checkmark" aria-hidden="true"></span>
-                        Manter sessão por 30 dias
-                    </label>
-                </div>
-
-                <!-- Botão principal -->
-                <button type="submit" id="btnSubmit" class="btn-submit">
-                    <span id="btnText">Entrar no Painel</span>
-                    <svg id="btnArrow" class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                    <!-- Spinner (oculto por padrão) -->
-                    <svg id="btnSpinner" class="btn-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="display:none"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-                </button>
-
-                <!-- Credenciais de demo (protótipo) -->
-                <div class="demo-hint">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-                    Demo: <strong>qualquer e-mail</strong> e senha com +6 caracteres
-                </div>
-            </form>
-
-            <!-- ── FOOTER DO CARD ──────────────────────────────── -->
-            <footer class="card-footer">
-                <div class="trust-badges">
-                    <span class="trust-badge">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        Sessão Criptografada
-                    </span>
-                    <span class="trust-badge">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                        Acesso Auditado
-                    </span>
-                    <span class="trust-badge">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        2FA Pronto
-                    </span>
-                </div>
-            </footer>
-
-        </div><!-- /.login-card -->
-
-        <!-- Status bar inferior -->
-        <div class="page-status" aria-label="Status do sistema">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Sistema Online</span>
-            <span class="status-sep" aria-hidden="true">·</span>
-            <span>v2.4.1</span>
-        </div>
-
-    </main>
-
-    <script src="js/login.js"></script>
+<body class="no-theme-transition" style="font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh;">
+  <p>Redirecionando para o sistema...</p>
 </body>
 </html>
+
+

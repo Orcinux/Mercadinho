@@ -1,0 +1,158 @@
+.table-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.filters-row {
+  display: flex;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.filter-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 280px;
+}
+
+.filter-input {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  font-size: 14px;
+}
+
+.filter-input-wrapper svg {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.filter-select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  font-size: 14px;
+  min-width: 140px;
+}
+
+.btn-add-product {
+  padding: 10px 18px;
+  border-radius: 8px;
+  background-color: var(--emerald-500);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-add-product:hover {
+  background-color: var(--emerald-600);
+  transform: translateY(-1px);
+}
+
+.product-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-tertiary);
+}
+
+.product-sku {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.stock-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 120px;
+}
+
+.stock-progress-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.stock-progress-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--border-color);
+  overflow: hidden;
+}
+
+.stock-progress-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.fill-safe { background-color: var(--emerald-500); }
+.fill-warning { background-color: var(--amber-500); }
+.fill-danger { background-color: var(--red-500); }
+
+.badge-category {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-category.cat-bebidas { background-color: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+.badge-category.cat-padaria { background-color: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.badge-category.cat-laticinios { background-color: rgba(168, 85, 247, 0.15); color: #a855f7; }
+.badge-category.cat-hortifruti { background-color: rgba(236, 72, 153, 0.15); color: #ec4899; }
+.badge-category.cat-despensa { background-color: rgba(16, 185, 129, 0.15); color: #10b981; }
+.badge-category.cat-geral { background-color: rgba(107, 114, 128, 0.15); color: #6b7280; }
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-speed) var(--transition-curve), color var(--transition-speed) var(--transition-curve), border-color var(--transition-speed) var(--transition-curve);
+}
+
+.btn-action:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.btn-action.edit:hover {
+  color: var(--emerald-500);
+  border-color: var(--emerald-500);
+}
+
+.btn-action.delete:hover {
+  color: var(--red-500);
+  border-color: var(--red-500);
+}
+
+

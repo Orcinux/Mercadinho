@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>(function(){try{if(localStorage.getItem("mercadinho_theme")==="dark"){document.documentElement.classList.toggle("dark", localStorage.getItem("mercadinho_theme")==="dark");}}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos - Mercadinho Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+</head>
+<body class="no-theme-transition">
+
+  <div id="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">M</div>
+        <span class="sidebar-brand">Mercadinho Admin</span>
+      </div>
+
+      <nav style="flex-grow: 1;">
+        <ul class="sidebar-menu">
+          <li class="sidebar-item" data-view="dashboard">
+            <a href="#" class="sidebar-item-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="pos">
+            <a href="#" class="sidebar-item-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+              <span>PDV / Caixa</span>
+            </a>
+          </li>
+          <li class="sidebar-item active" data-view="products">
+            <a href="#" class="sidebar-item-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+              <span>Produtos</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="inventory">
+            <a href="#" class="sidebar-item-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+              <span>Mov. Estoque</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="finance">
+            <a href="#" class="sidebar-item-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Financeiro</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="reports">
+            <a href="#" class="sidebar-item-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M9 12h6M9 16h6"/></svg>
+              <span>Relatórios</span>
+            </a>
+          </li>
+          <li class="sidebar-item" data-view="settings">
+            <a href="#" class="sidebar-item-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Ajustes</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-sidebar-action" id="btn-sidebar-new-sale">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;"><path d="M5 12h14M12 5v14"/></svg>
+          <span>Nova Venda / PDV</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN INTERFACE -->
+    <main class="main-content">
+      
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="btn-mobile-toggle" aria-label="Abrir Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px;"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          
+          <div class="search-bar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="global-search" placeholder="Buscar produtos...">
+          </div>
+
+          <div class="branch-select-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; color: var(--text-secondary);"><path d="m2 22 1-1h3l9-9"/><path d="M14 6v8h4V6Z"/><path d="M4 14h2v8H4Z"/><circle cx="12" cy="5" r="3"/></svg>
+            <select class="branch-select" id="branch-selector">
+              <option value="matriz">Filial Matriz</option>
+              <option value="centro">Filial Centro</option>
+              <option value="norte">Filial Norte</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Notification Button -->
+          <button class="topbar-btn" id="btn-notifications" aria-label="Notificações">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="badge" id="notif-badge"></span>
+          </button>
+
+          <!-- Theme Button -->
+          <button class="topbar-btn" id="btn-theme-toggle" aria-label="Alternar Tema">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <!-- Profile -->
+          <div class="user-profile" id="user-profile-btn">
+            <img class="user-avatar" src="./assets/leite.jpg" alt="Avatar">
+            <div class="user-info">
+              <span class="user-name" id="display-user-name">Guilherme</span>
+              <span class="user-role">Gerente Admin</span>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; color: var(--text-muted);"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+
+          <!-- Profile Popover options -->
+          <div class="profile-popover" id="profile-popover">
+            <button class="popover-item" id="btn-popover-settings">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              Ajustes do Perfil
+            </button>
+            <button class="popover-item logout" id="btn-popover-logout">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+              Sair do Sistema
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW CONTAINER -->
+      <div class="view-container">
+        
+        <section id="view-products" class="view-section active">
+          <!-- Page Header -->
+          <div class="table-header-actions">
+            <div>
+              <h1 class="login-title" style="font-size: 22px; text-align: left; margin-bottom: 2px;">Catálogo de Produtos</h1>
+              <p class="login-subtitle" style="text-align: left;">Adicione, edite ou gerencie o inventário da loja</p>
+            </div>
+            
+            <button class="btn-add-product" id="btn-new-product">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M5 12h14M12 5v14"/></svg>
+              <span>Novo Produto</span>
+            </button>
+          </div>
+
+          <!-- Product Summary Metrics -->
+          <div class="kpi-grid" style="margin-bottom: 20px; grid-template-columns: repeat(3, 1fr);">
+            <div class="kpi-card" style="padding: 16px;">
+              <div class="kpi-details">
+                <span class="kpi-title">Total de Itens</span>
+                <span class="kpi-value" id="prod-kpi-total-items">0</span>
+              </div>
+              <div class="kpi-icon-wrapper" style="background-color: var(--blue-50); color: var(--blue-500);">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+            </div>
+            <div class="kpi-card" style="padding: 16px;">
+              <div class="kpi-details">
+                <span class="kpi-title">Estoque Crítico</span>
+                <span class="kpi-value" id="prod-kpi-low-stock" style="color: var(--red-500)">0</span>
+              </div>
+              <div class="kpi-icon-wrapper" style="background-color: var(--red-50); color: var(--red-500);">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+              </div>
+            </div>
+            <div class="kpi-card" style="padding: 16px;">
+              <div class="kpi-details">
+                <span class="kpi-title">Valoração do Estoque</span>
+                <span class="kpi-value" id="prod-kpi-valuation">R$ 0,00</span>
+              </div>
+              <div class="kpi-icon-wrapper" style="background-color: var(--emerald-50); color: var(--emerald-500);">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Catalog Table Actions -->
+          <div class="card-panel" style="flex-grow: 1; overflow: hidden; padding: 20px;">
+            <div class="table-header-actions" style="margin-bottom: 16px;">
+              <div class="filters-row">
+                <div class="filter-input-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" class="filter-input" id="prod-search-input" placeholder="Buscar por Nome ou SKU...">
+                </div>
+
+                <select class="filter-select" id="prod-filter-category">
+                  <option value="all">Todas Categorias</option>
+                  <option value="Padaria">Padaria</option>
+                  <option value="Bebidas">Bebidas</option>
+                  <option value="Laticínios">Laticínios</option>
+                  <option value="Hortifrúti">Hortifrúti</option>
+                  <option value="Despensa">Despensa</option>
+                </select>
+
+                <select class="filter-select" id="prod-filter-stock">
+                  <option value="all">Todos Níveis Estoque</option>
+                  <option value="safe">Estoque Normal (>15)</option>
+                  <option value="warning">Estoque Alerta (5-15)</option>
+                  <option value="danger">Estoque Crítico (<5)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive" style="flex-grow: 1; overflow-y: auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 80px;">Imagem</th>
+                    <th>Produto / SKU</th>
+                    <th>Categoria</th>
+                    <th>Preço Unitário</th>
+                    <th>Qtd Estoque</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="products-table-body">
+                  <!-- Loaded dynamically via app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: ADICIONAR / EDITAR PRODUTO -->
+  <div class="modal-overlay" id="modal-product">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-product-title">Adicionar Novo Produto</h3>
+        <button class="btn-close-modal" id="btn-close-product-modal" aria-label="Fechar modal">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+        </button>
+      </div>
+      
+      <form id="product-form">
+        <input type="hidden" id="prod-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="prod-name">Nome do Produto</label>
+            <input type="text" id="prod-name" class="form-control" style="padding-left: 14px;" placeholder="ex: Sabonete Líquido Nívea" required>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="prod-sku">SKU / Código</label>
+              <input type="text" id="prod-sku" class="form-control" style="padding-left: 14px;" placeholder="ex: PROD-123" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-category">Categoria</label>
+              <select id="prod-category" class="form-control" style="padding-left: 14px;" required>
+                <option value="Padaria">Padaria</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Laticínios">Laticínios</option>
+                <option value="Hortifrúti">Hortifrúti</option>
+                <option value="Despensa">Despensa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="prod-price">Preço Unitário (R$)</label>
+              <input type="number" id="prod-price" class="form-control" style="padding-left: 14px;" step="0.01" min="0" placeholder="0,00" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prod-stock">Qtd em Estoque</label>
+              <input type="number" id="prod-stock" class="form-control" style="padding-left: 14px;" min="0" placeholder="0" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="prod-image">Imagem Local (Vincular arquivo de assets)</label>
+            <select id="prod-image" class="form-control" style="padding-left: 14px;">
+              <option value="azeite.jpg">azeite.jpg (Azeite de Oliva Gallo)</option>
+              <option value="café.jpg">café.jpg (Café Torrado a Vácuo)</option>
+              <option value="coca-cola.jpg">coca-cola.jpg (Coca-Cola)</option>
+              <option value="leite.jpg">leite.jpg (Leite Integral)</option>
+              <option value="maçã.jpg">maçã.jpg (Maçã Gala)</option>
+              <option value="ovos.jpg">ovos.jpg (Ovos Brancos)</option>
+              <option value="pão.jpg">pão.jpg (Pão de Forma)</option>
+              <option value="queijo.jpg">queijo.jpg (Queijo Prato)</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btn-cancel-product-modal">Cancelar</button>
+          <button type="submit" class="btn-primary" style="width: auto;">Salvar Produto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+
